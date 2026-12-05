@@ -1,0 +1,764 @@
+{
+  "summary_delta": {
+    "hybrid": {
+      "baseline_map_at_10": 0.7384702053678244,
+      "tier2_map_at_10": 0.7660120676942106,
+      "delta_map_at_10": 0.027541862326386224,
+      "baseline_ndcg_at_10": 0.8347070679258397,
+      "tier2_ndcg_at_10": 0.8864801226852473,
+      "delta_ndcg_at_10": 0.05177305475940763
+    },
+    "radius_bm25": {
+      "baseline_map_at_10": 0.7384111385087576,
+      "tier2_map_at_10": 0.768856158479968,
+      "delta_map_at_10": 0.030445019971210407,
+      "baseline_ndcg_at_10": 0.8398570375526531,
+      "tier2_ndcg_at_10": 0.889920094509559,
+      "delta_ndcg_at_10": 0.05006305695690594
+    },
+    "bm25": {
+      "baseline_map_at_10": 0.00779040404040404,
+      "tier2_map_at_10": 0.0068808413808413805,
+      "delta_map_at_10": -0.0009095626595626597,
+      "baseline_ndcg_at_10": 0.019600772886436413,
+      "tier2_ndcg_at_10": 0.02400028834481372,
+      "delta_ndcg_at_10": 0.004399515458377308
+    },
+    "distance": {
+      "baseline_map_at_10": 0.06308337799766371,
+      "tier2_map_at_10": 0.058847850562136275,
+      "delta_map_at_10": -0.004235527435527436,
+      "baseline_ndcg_at_10": 0.14431848459593244,
+      "tier2_ndcg_at_10": 0.13332348827950288,
+      "delta_ndcg_at_10": -0.010994996316429556
+    }
+  },
+  "per_topic_delta": {
+    "LV01": {
+      "query": "italian restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "LV02": {
+      "query": "japanese restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "LV03": {
+      "query": "mexican food with outdoor seating",
+      "attribute": "OutdoorSeating",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.7692307692307693,
+          "ndcg_at_10": 0.7343315385413269
+        },
+        "tier2": {
+          "ap_at_10": 0.7692307692307693,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.26566846145867307
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.7692307692307693,
+          "ndcg_at_10": 0.8461397767260063
+        },
+        "tier2": {
+          "ap_at_10": 0.7692307692307693,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.15386022327399373
+      }
+    },
+    "LV04": {
+      "query": "kid friendly american diner",
+      "attribute": "GoodForKids",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.5462962962962963,
+          "ndcg_at_10": 0.6784557894880556
+        },
+        "tier2": {
+          "ap_at_10": 0.6250000000000001,
+          "ndcg_at_10": 0.7083047381589178
+        },
+        "delta_ap_at_10": 0.07870370370370383,
+        "delta_ndcg_at_10": 0.029848948670862185
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.6757936507936508,
+          "ndcg_at_10": 0.7218210087544912
+        },
+        "tier2": {
+          "ap_at_10": 0.6602678571428572,
+          "ndcg_at_10": 0.7201312619781984
+        },
+        "delta_ap_at_10": -0.015525793650793651,
+        "delta_ndcg_at_10": -0.0016897467762927443
+      }
+    },
+    "LV05": {
+      "query": "chinese takeout",
+      "attribute": "RestaurantsTakeOut",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 0.9510907186004267
+        },
+        "tier2": {
+          "ap_at_10": 0.8333333333333334,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": -0.07575757575757569,
+        "delta_ndcg_at_10": 0.04890928139957329
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 0.9575861412006988
+        },
+        "tier2": {
+          "ap_at_10": 0.8333333333333334,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": -0.07575757575757569,
+        "delta_ndcg_at_10": 0.04241385879930115
+      }
+    },
+    "TO01": {
+      "query": "japanese restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "TO02": {
+      "query": "italian dinner with reservations",
+      "attribute": "RestaurantsReservations",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 0.9074250374176303
+        },
+        "tier2": {
+          "ap_at_10": 0.7692307692307693,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.05494505494505497,
+        "delta_ndcg_at_10": 0.09257496258236975
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.6188492063492064,
+          "ndcg_at_10": 0.8340611153182702
+        },
+        "tier2": {
+          "ap_at_10": 0.7692307692307693,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.1503815628815629,
+        "delta_ndcg_at_10": 0.1659388846817298
+      }
+    },
+    "TO03": {
+      "query": "mediterranean takeout",
+      "attribute": "RestaurantsTakeOut",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 0.891065690164833
+        },
+        "tier2": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 0.8532721558012799
+        },
+        "delta_ap_at_10": -0.09090909090909094,
+        "delta_ndcg_at_10": -0.03779353436355304
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 0.891065690164833
+        },
+        "tier2": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 0.8532721558012799
+        },
+        "delta_ap_at_10": -0.09090909090909094,
+        "delta_ndcg_at_10": -0.03779353436355304
+      }
+    },
+    "TO04": {
+      "query": "asian fusion restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.716111111111111,
+          "ndcg_at_10": 0.841492960259019
+        },
+        "tier2": {
+          "ap_at_10": 0.716111111111111,
+          "ndcg_at_10": 0.841492960259019
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.716547619047619,
+          "ndcg_at_10": 0.8389574121760601
+        },
+        "tier2": {
+          "ap_at_10": 0.736547619047619,
+          "ndcg_at_10": 0.84860265890399
+        },
+        "delta_ap_at_10": 0.020000000000000018,
+        "delta_ndcg_at_10": 0.00964524672792988
+      }
+    },
+    "TO05": {
+      "query": "modern canadian restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.8090909090909091,
+          "ndcg_at_10": 0.933745776545611
+        },
+        "tier2": {
+          "ap_at_10": 0.8090909090909091,
+          "ndcg_at_10": 0.933745776545611
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.798989898989899,
+          "ndcg_at_10": 0.9305687780632227
+        },
+        "tier2": {
+          "ap_at_10": 0.798989898989899,
+          "ndcg_at_10": 0.9305687780632227
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "PH01": {
+      "query": "mexican restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.625,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.6666666666666666,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.04166666666666663,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.625,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.6666666666666666,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.04166666666666663,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "PH02": {
+      "query": "italian delivery",
+      "attribute": "RestaurantsDelivery",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.6947278911564626,
+          "ndcg_at_10": 0.8812872596784863
+        },
+        "tier2": {
+          "ap_at_10": 0.8782627865961198,
+          "ndcg_at_10": 0.9016320894659043
+        },
+        "delta_ap_at_10": 0.18353489543965718,
+        "delta_ndcg_at_10": 0.02034482978741803
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.685204081632653,
+          "ndcg_at_10": 0.8795531417650466
+        },
+        "tier2": {
+          "ap_at_10": 0.9060405643738976,
+          "ndcg_at_10": 0.9568000441891724
+        },
+        "delta_ap_at_10": 0.22083648274124457,
+        "delta_ndcg_at_10": 0.0772469024241258
+      }
+    },
+    "PH03": {
+      "query": "new american restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 0.7142857142857143,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "PH04": {
+      "query": "thai takeout",
+      "attribute": "RestaurantsTakeOut",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "PH05": {
+      "query": "kid friendly american restaurant",
+      "attribute": "GoodForKids",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "tier2": {
+          "ap_at_10": 0.08571428571428572,
+          "ndcg_at_10": 0.2736431204524423
+        },
+        "delta_ap_at_10": 0.08571428571428572,
+        "delta_ndcg_at_10": 0.2736431204524423
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "tier2": {
+          "ap_at_10": 0.025,
+          "ndcg_at_10": 0.12709003048948025
+        },
+        "delta_ap_at_10": 0.025,
+        "delta_ndcg_at_10": 0.12709003048948025
+      }
+    },
+    "CH01": {
+      "query": "american diner",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.25,
+          "ndcg_at_10": 0.4144299250118475
+        },
+        "tier2": {
+          "ap_at_10": 0.25,
+          "ndcg_at_10": 0.4144299250118475
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.29166666666666663,
+          "ndcg_at_10": 0.4414924137367808
+        },
+        "tier2": {
+          "ap_at_10": 0.29166666666666663,
+          "ndcg_at_10": 0.4414924137367808
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "CH02": {
+      "query": "mediterranean takeout",
+      "attribute": "RestaurantsTakeOut",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.9467813051146384,
+          "ndcg_at_10": 0.9507157127720494
+        },
+        "tier2": {
+          "ap_at_10": 0.9626543209876544,
+          "ndcg_at_10": 0.9800056380690141
+        },
+        "delta_ap_at_10": 0.015873015873015928,
+        "delta_ndcg_at_10": 0.029289925296964725
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.9626543209876544,
+          "ndcg_at_10": 0.9677588199730828
+        },
+        "tier2": {
+          "ap_at_10": 0.9888888888888889,
+          "ndcg_at_10": 0.9946745321345365
+        },
+        "delta_ap_at_10": 0.026234567901234573,
+        "delta_ndcg_at_10": 0.02691571216145372
+      }
+    },
+    "CH03": {
+      "query": "kid friendly italian restaurant",
+      "attribute": "GoodForKids",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.866388888888889,
+          "ndcg_at_10": 0.7294815370444448
+        },
+        "tier2": {
+          "ap_at_10": 0.9765432098765433,
+          "ndcg_at_10": 0.9386354534756132
+        },
+        "delta_ap_at_10": 0.11015432098765432,
+        "delta_ndcg_at_10": 0.20915391643116832
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.866388888888889,
+          "ndcg_at_10": 0.8241086963485207
+        },
+        "tier2": {
+          "ap_at_10": 0.9626543209876544,
+          "ndcg_at_10": 0.9469033883985044
+        },
+        "delta_ap_at_10": 0.09626543209876537,
+        "delta_ndcg_at_10": 0.12279469204998372
+      }
+    },
+    "CH04": {
+      "query": "japanese restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.866388888888889,
+          "ndcg_at_10": 0.92663607790064
+        },
+        "tier2": {
+          "ap_at_10": 0.8788888888888889,
+          "ndcg_at_10": 0.9305687780632227
+        },
+        "delta_ap_at_10": 0.012499999999999956,
+        "delta_ndcg_at_10": 0.003932700162582736
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.8354365079365079,
+          "ndcg_at_10": 0.914856882358379
+        },
+        "tier2": {
+          "ap_at_10": 0.8521031746031745,
+          "ndcg_at_10": 0.9216017310213247
+        },
+        "delta_ap_at_10": 0.016666666666666607,
+        "delta_ndcg_at_10": 0.006744848662945668
+      }
+    },
+    "CH05": {
+      "query": "italian restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.9,
+          "ndcg_at_10": 0.9363792118010482
+        },
+        "tier2": {
+          "ap_at_10": 0.9090909090909091,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.009090909090909038,
+        "delta_ndcg_at_10": 0.06362078819895178
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.8788888888888889,
+          "ndcg_at_10": 0.9305687780632227
+        },
+        "tier2": {
+          "ap_at_10": 0.8090909090909091,
+          "ndcg_at_10": 0.933745776545611
+        },
+        "delta_ap_at_10": -0.06979797979797986,
+        "delta_ndcg_at_10": 0.0031769984823882824
+      }
+    },
+    "PI01": {
+      "query": "new american restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.4798941798941799,
+          "ndcg_at_10": 0.7015099647232445
+        },
+        "tier2": {
+          "ap_at_10": 0.4327228327228327,
+          "ndcg_at_10": 0.6947651160602988
+        },
+        "delta_ap_at_10": -0.04717134717134719,
+        "delta_ndcg_at_10": -0.006744848662945668
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.5215608465608466,
+          "ndcg_at_10": 0.7827392871477701
+        },
+        "tier2": {
+          "ap_at_10": 0.4905982905982906,
+          "ndcg_at_10": 0.7877736340270853
+        },
+        "delta_ap_at_10": -0.030962555962555982,
+        "delta_ndcg_at_10": 0.005034346879315255
+      }
+    },
+    "PI02": {
+      "query": "chinese delivery",
+      "attribute": "RestaurantsDelivery",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.8611111111111112,
+          "ndcg_at_10": 0.932770950884739
+        },
+        "tier2": {
+          "ap_at_10": 0.9704861111111112,
+          "ndcg_at_10": 0.9592680479304498
+        },
+        "delta_ap_at_10": 0.109375,
+        "delta_ndcg_at_10": 0.026497097045710793
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.75,
+          "ndcg_at_10": 0.8810783669439536
+        },
+        "tier2": {
+          "ap_at_10": 0.9704861111111112,
+          "ndcg_at_10": 0.9620012029738942
+        },
+        "delta_ap_at_10": 0.22048611111111116,
+        "delta_ndcg_at_10": 0.08092283602994066
+      }
+    },
+    "PI03": {
+      "query": "thai restaurant",
+      "attribute": "",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "tier2": {
+          "ap_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "delta_ap_at_10": 0.0,
+        "delta_ndcg_at_10": 0.0
+      }
+    },
+    "PI04": {
+      "query": "italian restaurant with outdoor seating",
+      "attribute": "OutdoorSeating",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.5892526455026456,
+          "ndcg_at_10": 0.6342801173193013
+        },
+        "tier2": {
+          "ap_at_10": 0.8,
+          "ndcg_at_10": 0.9086649763494136
+        },
+        "delta_ap_at_10": 0.2107473544973545,
+        "delta_ndcg_at_10": 0.2743848590301122
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.5892526455026456,
+          "ndcg_at_10": 0.49029637640639034
+        },
+        "tier2": {
+          "ap_at_10": 0.89,
+          "ndcg_at_10": 0.9751036866247929
+        },
+        "delta_ap_at_10": 0.30074735449735446,
+        "delta_ndcg_at_10": 0.4848073102184025
+      }
+    },
+    "PI05": {
+      "query": "kid friendly american diner",
+      "attribute": "GoodForKids",
+      "hybrid": {
+        "baseline": {
+          "ap_at_10": 0.5804421768707482,
+          "ndcg_at_10": 0.8225784299932881
+        },
+        "tier2": {
+          "ap_at_10": 0.5705215419501133,
+          "ndcg_at_10": 0.8235742914881484
+        },
+        "delta_ap_at_10": -0.009920634920634885,
+        "delta_ndcg_at_10": 0.0009958614948603062
+      },
+      "radius_bm25": {
+        "baseline": {
+          "ap_at_10": 0.628061224489796,
+          "ndcg_at_10": 0.8637732536695965
+        },
+        "tier2": {
+          "ap_at_10": 0.5538548752834467,
+          "ndcg_at_10": 0.8482410678511009
+        },
+        "delta_ap_at_10": -0.07420634920634928,
+        "delta_ndcg_at_10": -0.01553218581849558
+      }
+    }
+  },
+  "win_tie_loss": {
+    "hybrid": {
+      "ndcg_at_10": {
+        "win": 13,
+        "tie": 10,
+        "loss": 2
+      },
+      "ap_at_10": {
+        "win": 11,
+        "tie": 10,
+        "loss": 4
+      }
+    },
+    "radius_bm25": {
+      "ndcg_at_10": {
+        "win": 13,
+        "tie": 9,
+        "loss": 3
+      },
+      "ap_at_10": {
+        "win": 10,
+        "tie": 9,
+        "loss": 6
+      }
+    }
+  }
+}
