@@ -1,0 +1,234 @@
+131
+
+ [0] APP
+ 1.0.0.0:0 [0] APP MP2
+ 2.0.0.0:0 [0] APP
+ 2.0.0.0:0 [0] APP MP2
+ 3.0.0.0:0 [0] APP
+ 3.0.0.0:0 [0] APP MP2
+ 4.0.0.0:0 [0] APP
+ 4.0.0.0:0 [0] APP MP2
+ 5.0.0.0:0 [0] APP
+ 5.0.0.0:0 [0] APP MP2
+ 6.0.0.0:0 [0] APP
+ 6.0.0.0:0 [0] APP MP2
+ 7.0.0.0:0 [0] APP
+ 7.0.0.0:0 [0] APP MP2
+ 8.0.0.0:0 [0] APP
+ 8.0.0.0:0 [0] APP MP2
+ 9.0.0.0:0 [0] APP
+ 9.0.0.0:0 [0] APP MP2
+ 10.0.0.0:0 [0] APP
+ 10.0.0.0:0 [0] APP MP2
+ 4.0.0.0:0 [0] Node 4.0.0.0:0 joined at time 0
+ 4.0.0.0:0 [0] Trying to join...
+ 3.0.0.0:0 [0] Node 3.0.0.0:0 joined at time 0
+ 3.0.0.0:0 [0] Trying to join...
+ 2.0.0.0:0 [0] Node 2.0.0.0:0 joined at time 0
+ 2.0.0.0:0 [0] Trying to join...
+ 1.0.0.0:0 [0] Node 1.0.0.0:0 joined at time 0
+ 1.0.0.0:0 [0] Starting up group...
+ 8.0.0.0:0 [1] Node 8.0.0.0:0 joined at time 1
+ 8.0.0.0:0 [1] Trying to join...
+ 7.0.0.0:0 [1] Node 7.0.0.0:0 joined at time 1
+ 7.0.0.0:0 [1] Trying to join...
+ 6.0.0.0:0 [1] Node 6.0.0.0:0 joined at time 1
+ 6.0.0.0:0 [1] Trying to join...
+ 5.0.0.0:0 [1] Node 5.0.0.0:0 joined at time 1
+ 5.0.0.0:0 [1] Trying to join...
+ 1.0.0.0:0 [1] Node 2.0.0.0:0 joined at time 1
+ 1.0.0.0:0 [1] Node 3.0.0.0:0 joined at time 1
+ 1.0.0.0:0 [1] Node 4.0.0.0:0 joined at time 1
+ 10.0.0.0:0 [2] Node 10.0.0.0:0 joined at time 2
+ 10.0.0.0:0 [2] Trying to join...
+ 9.0.0.0:0 [2] Node 9.0.0.0:0 joined at time 2
+ 9.0.0.0:0 [2] Trying to join...
+ 4.0.0.0:0 [2] Node 1.0.0.0:0 joined at time 2
+ 4.0.0.0:0 [2] Node 2.0.0.0:0 joined at time 2
+ 4.0.0.0:0 [2] Node 3.0.0.0:0 joined at time 2
+ 3.0.0.0:0 [2] Node 1.0.0.0:0 joined at time 2
+ 3.0.0.0:0 [2] Node 2.0.0.0:0 joined at time 2
+ 3.0.0.0:0 [2] Node 4.0.0.0:0 joined at time 2
+ 2.0.0.0:0 [2] Node 1.0.0.0:0 joined at time 2
+ 2.0.0.0:0 [2] Node 3.0.0.0:0 joined at time 2
+ 2.0.0.0:0 [2] Node 4.0.0.0:0 joined at time 2
+ 1.0.0.0:0 [2] Node 5.0.0.0:0 joined at time 2
+ 1.0.0.0:0 [2] Node 6.0.0.0:0 joined at time 2
+ 1.0.0.0:0 [2] Node 7.0.0.0:0 joined at time 2
+ 1.0.0.0:0 [2] Node 8.0.0.0:0 joined at time 2
+ 8.0.0.0:0 [3] Node 1.0.0.0:0 joined at time 3
+ 8.0.0.0:0 [3] Node 2.0.0.0:0 joined at time 3
+ 8.0.0.0:0 [3] Node 3.0.0.0:0 joined at time 3
+ 8.0.0.0:0 [3] Node 4.0.0.0:0 joined at time 3
+ 8.0.0.0:0 [3] Node 5.0.0.0:0 joined at time 3
+ 8.0.0.0:0 [3] Node 6.0.0.0:0 joined at time 3
+ 8.0.0.0:0 [3] Node 7.0.0.0:0 joined at time 3
+ 7.0.0.0:0 [3] Node 1.0.0.0:0 joined at time 3
+ 7.0.0.0:0 [3] Node 2.0.0.0:0 joined at time 3
+ 7.0.0.0:0 [3] Node 3.0.0.0:0 joined at time 3
+ 7.0.0.0:0 [3] Node 4.0.0.0:0 joined at time 3
+ 7.0.0.0:0 [3] Node 5.0.0.0:0 joined at time 3
+ 7.0.0.0:0 [3] Node 6.0.0.0:0 joined at time 3
+ 7.0.0.0:0 [3] Node 8.0.0.0:0 joined at time 3
+ 6.0.0.0:0 [3] Node 1.0.0.0:0 joined at time 3
+ 6.0.0.0:0 [3] Node 2.0.0.0:0 joined at time 3
+ 6.0.0.0:0 [3] Node 3.0.0.0:0 joined at time 3
+ 6.0.0.0:0 [3] Node 4.0.0.0:0 joined at time 3
+ 6.0.0.0:0 [3] Node 5.0.0.0:0 joined at time 3
+ 6.0.0.0:0 [3] Node 7.0.0.0:0 joined at time 3
+ 6.0.0.0:0 [3] Node 8.0.0.0:0 joined at time 3
+ 5.0.0.0:0 [3] Node 1.0.0.0:0 joined at time 3
+ 5.0.0.0:0 [3] Node 2.0.0.0:0 joined at time 3
+ 5.0.0.0:0 [3] Node 3.0.0.0:0 joined at time 3
+ 5.0.0.0:0 [3] Node 4.0.0.0:0 joined at time 3
+ 5.0.0.0:0 [3] Node 6.0.0.0:0 joined at time 3
+ 5.0.0.0:0 [3] Node 7.0.0.0:0 joined at time 3
+ 5.0.0.0:0 [3] Node 8.0.0.0:0 joined at time 3
+ 4.0.0.0:0 [3] Node 5.0.0.0:0 joined at time 3
+ 4.0.0.0:0 [3] Node 6.0.0.0:0 joined at time 3
+ 4.0.0.0:0 [3] Node 7.0.0.0:0 joined at time 3
+ 4.0.0.0:0 [3] Node 8.0.0.0:0 joined at time 3
+ 3.0.0.0:0 [3] Node 5.0.0.0:0 joined at time 3
+ 3.0.0.0:0 [3] Node 6.0.0.0:0 joined at time 3
+ 3.0.0.0:0 [3] Node 7.0.0.0:0 joined at time 3
+ 3.0.0.0:0 [3] Node 8.0.0.0:0 joined at time 3
+ 2.0.0.0:0 [3] Node 5.0.0.0:0 joined at time 3
+ 2.0.0.0:0 [3] Node 6.0.0.0:0 joined at time 3
+ 2.0.0.0:0 [3] Node 7.0.0.0:0 joined at time 3
+ 2.0.0.0:0 [3] Node 8.0.0.0:0 joined at time 3
+ 1.0.0.0:0 [3] Node 9.0.0.0:0 joined at time 3
+ 1.0.0.0:0 [3] Node 10.0.0.0:0 joined at time 3
+ 10.0.0.0:0 [4] Node 1.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 2.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 3.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 4.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 5.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 6.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 7.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 8.0.0.0:0 joined at time 4
+ 10.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 1.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 2.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 3.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 4.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 5.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 6.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 7.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 8.0.0.0:0 joined at time 4
+ 9.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 8.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 8.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 7.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 7.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 6.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 6.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 5.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 5.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 4.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 4.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 3.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 3.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 2.0.0.0:0 [4] Node 9.0.0.0:0 joined at time 4
+ 2.0.0.0:0 [4] Node 10.0.0.0:0 joined at time 4
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: 153Kl VALUE: value46 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: 1NJht VALUE: value23 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: 4kZLO VALUE: value69 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: 4pjkp VALUE: value19 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: 5D5vZ VALUE: value8 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: 6HFKh VALUE: value0 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: 6gsR4 VALUE: value22 at time: 100
+ 7.0.0.0:0 [100] CREATE OPERATION KEY: 8e1FY VALUE: value0 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: 8tauy VALUE: value57 at time: 100
+ 7.0.0.0:0 [100] CREATE OPERATION KEY: 95eFw VALUE: value25 at time: 100
+ 5.0.0.0:0 [100] CREATE OPERATION KEY: A5PaF VALUE: value45 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: AXPGP VALUE: value26 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: AqN1i VALUE: value67 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: BRQpU VALUE: value32 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: BgDG3 VALUE: value10 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: BjcR8 VALUE: value47 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: Bn0Tm VALUE: value92 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: CWYLV VALUE: value19 at time: 100
+ 1.0.0.0:0 [100] CREATE OPERATION KEY: E8ni1 VALUE: value62 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: ELfS7 VALUE: value50 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: ES97m VALUE: value52 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: EYGi7 VALUE: value40 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: Ee0lg VALUE: value88 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: FGs0O VALUE: value55 at time: 100
+ 5.0.0.0:0 [100] CREATE OPERATION KEY: FUNwT VALUE: value85 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: GP2LU VALUE: value15 at time: 100
+ 7.0.0.0:0 [100] CREATE OPERATION KEY: GgrOc VALUE: value87 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: Guqqu VALUE: value18 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: GxEiJ VALUE: value48 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: JKZ32 VALUE: value89 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: Jjpfs VALUE: value49 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: LS69A VALUE: value69 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: LWeTb VALUE: value94 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: MyiEX VALUE: value12 at time: 100
+ 1.0.0.0:0 [100] CREATE OPERATION KEY: ODCGU VALUE: value46 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: Q7Y0K VALUE: value80 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: Qv6C9 VALUE: value23 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: REod8 VALUE: value83 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: RS3YS VALUE: value58 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: RTJOn VALUE: value59 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: Rqfge VALUE: value14 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: SjUEp VALUE: value76 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: T3Q5T VALUE: value15 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: TXyIb VALUE: value75 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: UNCts VALUE: value1 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: UcKmr VALUE: value83 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: Uhyjn VALUE: value10 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: UlJcA VALUE: value67 at time: 100
+ 1.0.0.0:0 [100] CREATE OPERATION KEY: WNL5E VALUE: value92 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: YlRrh VALUE: value41 at time: 100
+ 5.0.0.0:0 [100] CREATE OPERATION KEY: ZCiif VALUE: value32 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: ZERGy VALUE: value88 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: ZkHp1 VALUE: value12 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: a0QJ3 VALUE: value56 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: aeJ7I VALUE: value65 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: cwrIF VALUE: value37 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: cyjH7 VALUE: value92 at time: 100
+ 7.0.0.0:0 [100] CREATE OPERATION KEY: eWeLt VALUE: value92 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: exBni VALUE: value5 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: eyrqr VALUE: value60 at time: 100
+ 5.0.0.0:0 [100] CREATE OPERATION KEY: fHoJ4 VALUE: value81 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: fQfgd VALUE: value12 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: ftmAF VALUE: value52 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: hDLjL VALUE: value83 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: iAprd VALUE: value88 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: j5cI8 VALUE: value83 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: jBPbe VALUE: value1 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: jv6Ls VALUE: value95 at time: 100
+ 1.0.0.0:0 [100] CREATE OPERATION KEY: kILui VALUE: value91 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: lwNzk VALUE: value27 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: mFuFu VALUE: value22 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: meXO3 VALUE: value42 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: nawhw VALUE: value94 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: o3nXC VALUE: value94 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: ot9N6 VALUE: value72 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: pDeh4 VALUE: value29 at time: 100
+ 4.0.0.0:0 [100] CREATE OPERATION KEY: pL8VB VALUE: value76 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: pUBQx VALUE: value12 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: pbTk9 VALUE: value22 at time: 100
+ 5.0.0.0:0 [100] CREATE OPERATION KEY: qTX2b VALUE: value21 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: rBUw6 VALUE: value6 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: rhveR VALUE: value49 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: s4JQQ VALUE: value28 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: so5Cf VALUE: value35 at time: 100
+ 10.0.0.0:0 [100] CREATE OPERATION KEY: t1Cxv VALUE: value22 at time: 100
+ 5.0.0.0:0 [100] CREATE OPERATION KEY: tNvKo VALUE: value93 at time: 100
+ 9.0.0.0:0 [100] CREATE OPERATION KEY: tdYDx VALUE: value76 at time: 100
+ 7.0.0.0:0 [100] CREATE OPERATION KEY: tkX9R VALUE: value40 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: vL7lA VALUE: value14 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: wSEAq VALUE: value42 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: wrjNe VALUE: value6 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: wyrpC VALUE: value19 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: x3zPu VALUE: value40 at time: 100
+ 3.0.0.0:0 [100] CREATE OPERATION KEY: xZd2q VALUE: value98 at time: 100
+ 2.0.0.0:0 [100] CREATE OPERATION KEY: xgIVH VALUE: value75 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: xl8v8 VALUE: value79 at time: 100
+ 1.0.0.0:0 [100] CREATE OPERATION KEY: xu6mH VALUE: value6 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: yDkd3 VALUE: value50 at time: 100
+ 6.0.0.0:0 [100] CREATE OPERATION KEY: yPwDR VALUE: value63 at time: 100
+ 8.0.0.0:0 [100] CREATE OPERATION KEY: ywLx8 VALUE: value3 at time: 100
+ 4.0.0.0:0 [150] UPDATE OPERATION KEY: 1NJht VALUE: newValue at time: 150
+ 4.0.0.0:0 [175] Could not find at least quorum replicas for this key. Exiting!!! size of replicas vector: 0
