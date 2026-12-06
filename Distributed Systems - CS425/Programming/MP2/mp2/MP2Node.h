@@ -21,6 +21,7 @@
 #include "Member.h"
 #include "Message.h"
 #include "Queue.h"
+#include <set>
 
 /**
  * CLASS NAME: MP2Node
@@ -54,6 +55,37 @@ private:
 	string delimiter;
 	// Transaction map
 	map<int, Message>transMap;
+
+	struct StoredEntry {
+		string value;
+		int timestamp;
+		ReplicaType replica;
+	};
+
+	struct Transaction {
+		int transID;
+		MessageType type;
+		string key;
+		string value;
+		int startTime;
+		int successCount;
+		int failCount;
+		string bestValue;
+		int bestTimestamp;
+		bool hasValidRead;
+	};
+
+	static constexpr int TX_TIMEOUT = 12;
+	static constexpr int STABILIZE_TRANS_ID = -1;
+
+	map<string, StoredEntry> store;
+	map<int, Transaction> activeTransactions;
+
+	bool isSameNode(const Node& a, const Node& b) const;
+	bool hasRingChanged(const vector<Node>& nextRing) const;
+	void upsertReplica(const string& key, const string& value, int timestamp, ReplicaType replica);
+	void sendMessage(Address* toAddr, Message& msg);
+	void logCoordinatorResult(const Transaction& tx, bool success);
 
 public:
 	MP2Node(Member *memberNode, Params *par, EmulNet *emulNet, Log *log, Address *addressOfMember);

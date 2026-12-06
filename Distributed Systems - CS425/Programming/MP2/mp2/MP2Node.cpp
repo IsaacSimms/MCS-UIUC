@@ -7,6 +7,9 @@
  **********************************/
 #include "MP2Node.h"
 
+constexpr int MP2Node::TX_TIMEOUT;
+constexpr int MP2Node::STABILIZE_TRANS_ID;
+
 /**
  * constructor
  */
@@ -37,28 +40,35 @@ MP2Node::~MP2Node() {
 *                 3) Calls the Stabilization Protocol
 */
 void MP2Node::updateRing() {
-	/*
-     * Implement this. Parts of it are already implemented
-     */
-    vector<Node> curMemList;
-    bool change = false;
+	vector<Node> rawList = getMembershipList();
+	vector<Node> curMemList;
+	set<string> seen;
 
-	/*
-	 *  Step 1. Get the current membership list from Membership Protocol / MP1
-	 */
-	curMemList = getMembershipList();
+	auto addUnique = [&](const Node& node) {
+		string addrStr = node.nodeAddress.getAddress();
+		if (seen.insert(addrStr).second) {
+			curMemList.push_back(node);
+		}
+	};
 
-	/*
-	 * Step 2: Construct the ring
-	 */
-	// Sort the list based on the hashCode
-	sort(curMemList.begin(), curMemList.end());
+	for (const Node& node : rawList) {
+		addUnique(node);
+	}
+	addUnique(Node(memberNode->addr));
 
+	sort(curMemList.begin(), curMemList.end(), [](const Node& a, const Node& b) {
+		if (a.nodeHashCode != b.nodeHashCode) {
+			return a.nodeHashCode < b.nodeHashCode;
+		}
+		return a.nodeAddress.getAddress() < b.nodeAddress.getAddress();
+	});
 
-	/*
-	 * Step 3: Run the stabilization protocol IF REQUIRED
-	 */
-	// Run stabilization protocol if the hash table size is greater than zero and if there has been a changed in the ring
+	if (hasRingChanged(curMemList)) {
+		this->ring = curMemList;
+		if (!store.empty()) {
+			stabilizationProtocol();
+		}
+	}
 }
 
 /**
@@ -110,9 +120,19 @@ size_t MP2Node::hashFunction(string key) {
 *                 3) Sends a message to the replica
 */
 void MP2Node::clientCreate(string key, string value) {
-	/*
-	* Implement this
-	*/
+	int transID = ++g_transID;
+	vector<Node> replicas = findNodes(key);
+	Transaction tx{transID, CREATE, key, value, par->getcurrtime(), 0, 0, "", 0, false};
+	if (replicas.size() < 3) {
+		logCoordinatorResult(tx, false);
+		return;
+	}
+	ReplicaType roles[3] = {PRIMARY, SECONDARY, TERTIARY};
+	for (int i = 0; i < 3; ++i) {
+		Message msg(transID, memberNode->addr, CREATE, key, value, roles[i]);
+		sendMessage(replicas[i].getAddress(), msg);
+	}
+	activeTransactions[transID] = tx;
 }
 
 /**
@@ -125,9 +145,18 @@ void MP2Node::clientCreate(string key, string value) {
 *                 3) Sends a message to the replica
 */
 void MP2Node::clientRead(string key){
-	/*
-	* Implement this
-	*/
+	int transID = ++g_transID;
+	vector<Node> replicas = findNodes(key);
+	Transaction tx{transID, READ, key, "", par->getcurrtime(), 0, 0, "", 0, false};
+	if (replicas.size() < 3) {
+		logCoordinatorResult(tx, false);
+		return;
+	}
+	for (int i = 0; i < 3; ++i) {
+		Message msg(transID, memberNode->addr, READ, key);
+		sendMessage(replicas[i].getAddress(), msg);
+	}
+	activeTransactions[transID] = tx;
 }
 
 /**
@@ -140,9 +169,19 @@ void MP2Node::clientRead(string key){
 *                 3) Sends a message to the replica
 */
 void MP2Node::clientUpdate(string key, string value){
-	/*
-    * Implement this
-    */
+	int transID = ++g_transID;
+	vector<Node> replicas = findNodes(key);
+	Transaction tx{transID, UPDATE, key, value, par->getcurrtime(), 0, 0, "", 0, false};
+	if (replicas.size() < 3) {
+		logCoordinatorResult(tx, false);
+		return;
+	}
+	ReplicaType roles[3] = {PRIMARY, SECONDARY, TERTIARY};
+	for (int i = 0; i < 3; ++i) {
+		Message msg(transID, memberNode->addr, UPDATE, key, value, roles[i]);
+		sendMessage(replicas[i].getAddress(), msg);
+	}
+	activeTransactions[transID] = tx;
 }
 
 /**
@@ -155,9 +194,18 @@ void MP2Node::clientUpdate(string key, string value){
 *                 3) Sends a message to the replica
 */
 void MP2Node::clientDelete(string key){
-	/*
-	* Implement this
-	*/
+	int transID = ++g_transID;
+	vector<Node> replicas = findNodes(key);
+	Transaction tx{transID, DELETE, key, "", par->getcurrtime(), 0, 0, "", 0, false};
+	if (replicas.size() < 3) {
+		logCoordinatorResult(tx, false);
+		return;
+	}
+	for (int i = 0; i < 3; ++i) {
+		Message msg(transID, memberNode->addr, DELETE, key);
+		sendMessage(replicas[i].getAddress(), msg);
+	}
+	activeTransactions[transID] = tx;
 }
 
 /**
@@ -169,10 +217,8 @@ void MP2Node::clientDelete(string key){
 *                    2) Return true or false based on success or failure
 */
 bool MP2Node::createKeyValue(string key, string value, ReplicaType replica) {
-	/*
-	 * Implement this
-	 */
-	// Insert key, value, replicaType into the hash table
+	store[key] = {value, par->getcurrtime(), replica};
+	return true;
 }
 
 /**
@@ -184,10 +230,11 @@ bool MP2Node::createKeyValue(string key, string value, ReplicaType replica) {
 *                 2) Return value
 */
 string MP2Node::readKey(string key) {
-	/*
-	 * Implement this
-	 */
-	// Read key from local hash table and return value
+	auto it = store.find(key);
+	if (it == store.end()) {
+		return "";
+	}
+	return Entry(it->second.value, it->second.timestamp, it->second.replica).convertToString();
 }
 
 /**
@@ -199,10 +246,14 @@ string MP2Node::readKey(string key) {
 *                 2) Return true or false based on success or failure
 */
 bool MP2Node::updateKeyValue(string key, string value, ReplicaType replica) {
-	/*
-	 * Implement this
-	 */
-	// Update key in local hash table and return true or false
+	auto it = store.find(key);
+	if (it == store.end()) {
+		return false;
+	}
+	it->second.value = value;
+	it->second.timestamp = par->getcurrtime();
+	it->second.replica = replica;
+	return true;
 }
 
 /**
@@ -214,10 +265,75 @@ bool MP2Node::updateKeyValue(string key, string value, ReplicaType replica) {
 *                 2) Return true or false based on success or failure
 */
 bool MP2Node::deletekey(string key) {
-	/*
-	 * Implement this
-	 */
-	// Delete the key from the local hash table
+	return store.erase(key) > 0;
+}
+
+bool MP2Node::isSameNode(const Node& a, const Node& b) const {
+	return a.nodeAddress == b.nodeAddress;
+}
+
+bool MP2Node::hasRingChanged(const vector<Node>& nextRing) const {
+	if (ring.size() != nextRing.size()) {
+		return true;
+	}
+	for (size_t i = 0; i < ring.size(); ++i) {
+		if (!isSameNode(ring[i], nextRing[i])) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void MP2Node::upsertReplica(const string& key, const string& value, int timestamp, ReplicaType replica) {
+	auto it = store.find(key);
+	if (it == store.end()) {
+		store[key] = {value, timestamp, replica};
+		return;
+	}
+	if (timestamp >= it->second.timestamp) {
+		it->second.value = value;
+		it->second.timestamp = timestamp;
+	}
+	it->second.replica = replica;
+}
+
+void MP2Node::sendMessage(Address* toAddr, Message& msg) {
+	emulNet->ENsend(&memberNode->addr, toAddr, msg.toString());
+}
+
+void MP2Node::logCoordinatorResult(const Transaction& tx, bool success) {
+	switch (tx.type) {
+		case CREATE:
+			if (success) {
+				log->logCreateSuccess(&memberNode->addr, true, tx.transID, tx.key, tx.value);
+			} else {
+				log->logCreateFail(&memberNode->addr, true, tx.transID, tx.key, tx.value);
+			}
+			break;
+		case READ:
+			if (success) {
+				log->logReadSuccess(&memberNode->addr, true, tx.transID, tx.key, tx.bestValue);
+			} else {
+				log->logReadFail(&memberNode->addr, true, tx.transID, tx.key);
+			}
+			break;
+		case UPDATE:
+			if (success) {
+				log->logUpdateSuccess(&memberNode->addr, true, tx.transID, tx.key, tx.value);
+			} else {
+				log->logUpdateFail(&memberNode->addr, true, tx.transID, tx.key, tx.value);
+			}
+			break;
+		case DELETE:
+			if (success) {
+				log->logDeleteSuccess(&memberNode->addr, true, tx.transID, tx.key);
+			} else {
+				log->logDeleteFail(&memberNode->addr, true, tx.transID, tx.key);
+			}
+			break;
+		default:
+			break;
+	}
 }
 
 /**
@@ -229,36 +345,129 @@ bool MP2Node::deletekey(string key) {
 *                 2) Handles the messages according to message types
 */
 void MP2Node::checkMessages() {
-	/*
-	* Implement this. Parts of it are already implemented
-	*/
 	char * data;
 	int size;
 
-	/*
-	* Declare your local variables here
-	*/
-
-	// dequeue all messages and handle them
 	while ( !memberNode->mp2q.empty() ) {
-		/*
-		 * Pop a message from the queue
-		 */
 		data = (char *)memberNode->mp2q.front().elt;
 		size = memberNode->mp2q.front().size;
 		memberNode->mp2q.pop();
 
 		string message(data, data + size);
+		free(data);
 
-		/*
-		 * Handle the message types here
-		 */
+		Message msg(message);
+		switch (msg.type) {
+			case CREATE:
+				if (msg.transID == STABILIZE_TRANS_ID) {
+					Entry entry(msg.value);
+					upsertReplica(msg.key, entry.value, entry.timestamp, msg.replica);
+				} else {
+					bool ok = createKeyValue(msg.key, msg.value, msg.replica);
+					if (ok) {
+						log->logCreateSuccess(&memberNode->addr, false, msg.transID, msg.key, msg.value);
+					} else {
+						log->logCreateFail(&memberNode->addr, false, msg.transID, msg.key, msg.value);
+					}
+					Message reply(msg.transID, memberNode->addr, REPLY, ok);
+					sendMessage(&msg.fromAddr, reply);
+				}
+				break;
+
+			case READ: {
+				string encoded = readKey(msg.key);
+				if (!encoded.empty()) {
+					Entry entry(encoded);
+					log->logReadSuccess(&memberNode->addr, false, msg.transID, msg.key, entry.value);
+				} else {
+					log->logReadFail(&memberNode->addr, false, msg.transID, msg.key);
+				}
+				Message reply(msg.transID, memberNode->addr, encoded);
+				sendMessage(&msg.fromAddr, reply);
+				break;
+			}
+
+			case UPDATE: {
+				bool ok = updateKeyValue(msg.key, msg.value, msg.replica);
+				if (ok) {
+					log->logUpdateSuccess(&memberNode->addr, false, msg.transID, msg.key, msg.value);
+				} else {
+					log->logUpdateFail(&memberNode->addr, false, msg.transID, msg.key, msg.value);
+				}
+				Message reply(msg.transID, memberNode->addr, REPLY, ok);
+				sendMessage(&msg.fromAddr, reply);
+				break;
+			}
+
+			case DELETE: {
+				bool ok = deletekey(msg.key);
+				if (ok) {
+					log->logDeleteSuccess(&memberNode->addr, false, msg.transID, msg.key);
+				} else {
+					log->logDeleteFail(&memberNode->addr, false, msg.transID, msg.key);
+				}
+				Message reply(msg.transID, memberNode->addr, REPLY, ok);
+				sendMessage(&msg.fromAddr, reply);
+				break;
+			}
+
+			case REPLY: {
+				auto it = activeTransactions.find(msg.transID);
+				if (it != activeTransactions.end()) {
+					Transaction& tx = it->second;
+					if (msg.success) {
+						tx.successCount++;
+					} else {
+						tx.failCount++;
+					}
+					if (tx.successCount >= 2) {
+						logCoordinatorResult(tx, true);
+						activeTransactions.erase(it);
+					} else if (tx.failCount >= 2) {
+						logCoordinatorResult(tx, false);
+						activeTransactions.erase(it);
+					}
+				}
+				break;
+			}
+
+			case READREPLY: {
+				auto it = activeTransactions.find(msg.transID);
+				if (it != activeTransactions.end()) {
+					Transaction& tx = it->second;
+					if (msg.value.empty()) {
+						tx.failCount++;
+					} else {
+						Entry entry(msg.value);
+						tx.successCount++;
+						if (!tx.hasValidRead || entry.timestamp >= tx.bestTimestamp) {
+							tx.bestValue = entry.value;
+							tx.bestTimestamp = entry.timestamp;
+							tx.hasValidRead = true;
+						}
+					}
+					if (tx.successCount >= 2) {
+						logCoordinatorResult(tx, true);
+						activeTransactions.erase(it);
+					} else if (tx.failCount >= 2) {
+						logCoordinatorResult(tx, false);
+						activeTransactions.erase(it);
+					}
+				}
+				break;
+			}
+		}
 	}
 
-	/*
-	* This function should also ensure all READ and UPDATE operation
-	* get QUORUM replies
-	*/
+	int now = par->getcurrtime();
+	for (auto it = activeTransactions.begin(); it != activeTransactions.end(); ) {
+		if (now - it->second.startTime >= TX_TIMEOUT) {
+			logCoordinatorResult(it->second, false);
+			it = activeTransactions.erase(it);
+		} else {
+			++it;
+		}
+	}
 }
 
 /**
@@ -327,7 +536,22 @@ int MP2Node::enqueueWrapper(void *env, char *buff, int size) {
 *                Note:- "CORRECT" replicas implies that every key is replicated in its two neighboring nodes in the ring
 */
 void MP2Node::stabilizationProtocol() {
-	/*
-	* Implement this
-	*/
+	if (ring.size() < 3) {
+		return;
+	}
+
+	string selfAddr = memberNode->addr.getAddress();
+	for (auto& kv : store) {
+		vector<Node> owners = findNodes(kv.first);
+		if (owners.size() < 3 || owners[0].getAddress()->getAddress() != selfAddr) {
+			continue;
+		}
+		kv.second.replica = PRIMARY;
+		ReplicaType targets[2] = {SECONDARY, TERTIARY};
+		for (int i = 0; i < 2; ++i) {
+			string serialized = Entry(kv.second.value, kv.second.timestamp, targets[i]).convertToString();
+			Message msg(STABILIZE_TRANS_ID, memberNode->addr, CREATE, kv.first, serialized, targets[i]);
+			sendMessage(owners[i + 1].getAddress(), msg);
+		}
+	}
 }

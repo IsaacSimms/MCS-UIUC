@@ -1,6 +1,6 @@
 ---
 title: MP2 Fault-Tolerant Key-Value Store Implementation Plan
-status: ready
+status: done
 updated: 2026-12-05
 project: Distributed Systems - CS425/Programming/MP2/mp2
 ---
@@ -208,10 +208,10 @@ Running `./KVStoreTester.sh` currently compiles and executes cleanly against the
 
 ## Progress
 
-- [ ] Phase 1: Core Data Structures, Typed Storage, and Defensive Ring (`MP2Node.h`, `updateRing`, server CRUD)
-- [ ] Phase 2: Client/Coordinator CRUD, Message Dispatch, Quorum & Timeouts (`client*`, `checkMessages`)
-- [ ] Phase 3: New-PRIMARY-Only Stabilization Protocol (`stabilizationProtocol`, `90 / 90` on `KVStoreTester.sh`)
-- [ ] Phase 4: Hardening, Sanitizers, and Submission Readiness (20x stress loop, ASan/UBSan, file-scope check)
+- [x] Phase 1: Core Data Structures, Typed Storage, and Defensive Ring (`MP2Node.h`, `updateRing`, server CRUD)
+- [x] Phase 2: Client/Coordinator CRUD, Message Dispatch, Quorum & Timeouts (`client*`, `checkMessages`)
+- [x] Phase 3: New-PRIMARY-Only Stabilization Protocol (`stabilizationProtocol`, `90 / 90` on `KVStoreTester.sh`)
+- [x] Phase 4: Hardening, Sanitizers, and Submission Readiness (20x stress loop, ASan/UBSan, file-scope check)
 
 ## Cold-start
 
